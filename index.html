@@ -27042,15 +27042,24 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     });
   }
   function openSettings(section) {
+    const v2 = document.documentElement.dataset.home === 'v2' && document.documentElement.dataset.palette !== 'green';
     if (teamOpen) closeTeam();
     if (dirOpen) closeDir();
     if (deskOpen) closeDesk();
     if (symbionOpen) closeSymbion();
+    if (!v2 && window.closePaneFloat) window.closePaneFloat();
     settingsOpen = true;
     screen = 'home';
     applyTheme();
-    frame.classList.remove('set-on');
-    usePaneFloat(document.getElementById('setHost'));
+    const host = document.getElementById('setHost');
+    if (v2) {
+      frame.classList.remove('set-on');
+      usePaneFloat(host);
+    } else {
+      frame.classList.remove('pane-float');
+      frame.classList.add('set-on');
+      if (host) host.hidden = false;
+    }
     bindSettings();
     fillSettingsName();
     showSettings(section || settingsSection || 'profile');
