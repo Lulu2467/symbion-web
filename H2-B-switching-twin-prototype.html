@@ -4834,10 +4834,7 @@
   html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #setHost .set-nav .set-kicker[data-kicker="advanced"],
   html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #setHost .set-nav button[data-set="bugs"],
   html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #setHost .set-nav button[data-set="apps"],
-  html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #setHost .set-nav button[data-set="runtime"],
-  html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #setHost .set-nav button[data-set="translate"],
-  html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #setHost .set-nav button[data-set="chat"],
-  html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #setHost .set-nav button[data-set="neo"],
+  html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #setHost .set-nav button[data-set="setting"],
   html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #setHost .set-nav .set-kicker[data-kicker="related"],
   html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #setHost .set-nav button[data-set="about"],
   html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) #setHost .set-nav button[data-set="history"],
@@ -14415,10 +14412,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                 <p class="set-kicker" data-kicker="connections">CONNECTIONS</p>
                 <button type="button" data-set="apps">Connected apps</button>
                 <p class="set-kicker" data-kicker="preferences">PREFERENCES</p>
-                <button type="button" data-set="runtime">Runtime</button>
-                <button type="button" data-set="translate">Local translation</button>
-                <button type="button" data-set="chat">Chat display</button>
-                <button type="button" data-set="neo">Citta in NeoSchool</button>
+                <button type="button" data-set="setting">Setting</button>
                 <p class="set-kicker">SECURITY</p>
                 <button type="button" data-set="security">Security &amp; privacy</button>
                 <p class="set-kicker" data-kicker="advanced">ADVANCED</p>
@@ -26801,7 +26795,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   function showSettings(section) {
     const host = document.getElementById('setHost');
     if (!host) return;
-    settingsSection = section === 'picture' ? 'profile' : (section || 'profile');
+    const settingParts = ['runtime', 'translate', 'chat', 'neo'];
+    settingsSection = section === 'picture' ? 'profile' : (settingParts.includes(section) ? 'setting' : (section || 'profile'));
     let currentNav = null;
     host.querySelectorAll('nav.set-nav button[data-set]').forEach((btn) => {
       if (btn.dataset.set === settingsSection) {
@@ -26812,7 +26807,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     if (typeof placeAccountExtras === 'function') placeAccountExtras();
     const accountExtras = document.documentElement.dataset.home === 'v2' && document.documentElement.dataset.palette !== 'green' && settingsSection === 'settings';
     host.querySelectorAll('[data-set-panel]').forEach((panel) => {
-      panel.hidden = panel.dataset.setPanel !== settingsSection && !(accountExtras && (panel.dataset.setPanel === 'bugs' || panel.dataset.setPanel === 'translate'));
+      const inSetting = settingsSection === 'setting' && settingParts.includes(panel.dataset.setPanel);
+      panel.hidden = panel.dataset.setPanel !== settingsSection && !inSetting && !(accountExtras && (panel.dataset.setPanel === 'bugs' || panel.dataset.setPanel === 'translate'));
     });
     host.querySelector('.set-main')?.scrollTo({ top: 0 });
     if (currentNav) {
