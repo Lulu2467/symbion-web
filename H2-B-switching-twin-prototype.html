@@ -21102,8 +21102,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
     }
     $('railMe')?.addEventListener('click', (e) => {
       e.stopPropagation();
-      const menu = document.getElementById('railMeMenu');
-      setRailMeMenu(!!(menu && menu.hidden));
+      setRailMeMenu(false);
+      openSettings('profile');
     });
     document.getElementById('railBody')?.addEventListener('click', (e) => {
       const go = e.target.closest('[data-rail-go]');
