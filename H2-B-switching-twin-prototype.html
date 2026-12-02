@@ -14405,7 +14405,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                 <div class="set-nav-head"><button type="button" class="set-back" data-set-act="back" aria-label="Back"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M679.13916 138.387837c10.304693 0 20.602224 3.941775 28.457122 11.791557 15.733333 15.733333 15.733333 41.172725 0 56.906058L397.262304 517.418406l314.834478 314.836525c15.733333 15.733333 15.733333 41.171702 0 56.905034s-41.171702 15.733333-56.905034 0L311.900148 545.868365c-15.734356-15.733333-15.734356-41.172725 0-56.906058L650.683061 150.179394C658.532843 142.335752 668.830373 138.387837 679.13916 138.387837L679.13916 138.387837zM679.13916 138.387837" fill="#272636"/></svg></button><h2>Account Hub</h2></div>
                 <p class="set-kicker">GENERAL</p>
                 <button type="button" data-set="profile" aria-current="page">Edit profile</button>
-                <button type="button" data-set="picture">Profile picture</button>
                 <button type="button" data-set="friends">Friends</button>
                 <p class="set-kicker" data-kicker="cosmos">COSMOS</p>
                 <button type="button" data-set="cosmos">Cosmos</button>
@@ -14470,20 +14469,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                   </div>
                 </div>
                 <div class="set-card" data-set-panel="profile">
-                    <h3>Time zone</h3>
-                    <p class="sub">Used to enter and display NeoSchool announcement times. Without a saved preference, announcement times follow this device.</p>
-                    <label><span>ACCOUNT TIME ZONE</span>
-                      <select id="setZone" aria-label="Account time zone">
-                        <option value="device">Use device time zone</option>
-                        <option>Asia/Shanghai</option>
-                        <option>America/New_York</option>
-                        <option>Europe/London</option>
-                      </select>
-                    </label>
-                    <p class="set-note" id="setDeviceZone"></p>
-                    <div class="set-actions"><button type="button" class="set-quiet" id="setZoneSave" data-set-act="zone" disabled>Save time zone</button></div>
-                </div>
-                <div class="set-card" data-set-panel="picture" hidden>
                   <h3>Profile picture</h3>
                   <p class="sub">Choose the picture people see across Symbion.</p>
                   <div class="set-pic-layout">
@@ -14505,6 +14490,20 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                       </div>
                     </div>
                   </div>
+                </div>
+                <div class="set-card" data-set-panel="profile">
+                    <h3>Time zone</h3>
+                    <p class="sub">Used to enter and display NeoSchool announcement times. Without a saved preference, announcement times follow this device.</p>
+                    <label><span>ACCOUNT TIME ZONE</span>
+                      <select id="setZone" aria-label="Account time zone">
+                        <option value="device">Use device time zone</option>
+                        <option>Asia/Shanghai</option>
+                        <option>America/New_York</option>
+                        <option>Europe/London</option>
+                      </select>
+                    </label>
+                    <p class="set-note" id="setDeviceZone"></p>
+                    <div class="set-actions"><button type="button" class="set-quiet" id="setZoneSave" data-set-act="zone" disabled>Save time zone</button></div>
                 </div>
                 <div class="set-card" data-set-panel="cosmos" hidden>
                   <h3>Cosmos</h3>
@@ -14609,7 +14608,6 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                   <div class="set-actions">
                     <button type="button" class="set-quiet" data-set="desk">Desk</button>
                     <button type="button" class="set-quiet" data-set="profile">Edit profile</button>
-                    <button type="button" class="set-quiet" data-set="picture">Profile picture</button>
                     <button type="button" class="set-quiet" data-set="security">Security &amp; privacy</button>
                     <button type="button" class="set-quiet" data-set="apps">Connected apps</button>
                     <button type="button" class="set-quiet" data-set="cosmos">Cosmos</button>
@@ -26803,7 +26801,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   function showSettings(section) {
     const host = document.getElementById('setHost');
     if (!host) return;
-    settingsSection = section || 'profile';
+    settingsSection = section === 'picture' ? 'profile' : (section || 'profile');
     let currentNav = null;
     host.querySelectorAll('nav.set-nav button[data-set]').forEach((btn) => {
       if (btn.dataset.set === settingsSection) {
