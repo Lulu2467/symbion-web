@@ -21182,7 +21182,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       search.value = btn.dataset.noteId || '';
       search.dispatchEvent(new Event('input', { bubbles: true }));
     });
-    document.getElementById('meAccount')?.addEventListener('click', (e) => {
+    function onAccountItem(e) {
       const btn = e.target.closest('[data-rail-account]');
       if (!btn) return;
       const act = btn.dataset.railAccount;
@@ -21201,7 +21201,9 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
         if (document.documentElement.dataset.theme === 'blue' && typeof window.blueAuthOpen === 'function') window.blueAuthOpen();
         else openSettings('signout');
       }
-    });
+    }
+    document.getElementById('meAccount')?.addEventListener('click', onAccountItem);
+    document.getElementById('railMeMenu')?.addEventListener('click', onAccountItem);
     document.addEventListener('click', (e) => {
       const menu = document.getElementById('railMeMenu');
       if (!menu || menu.hidden) return;
