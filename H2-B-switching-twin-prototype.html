@@ -2838,16 +2838,19 @@
   html[data-theme="blue"][data-home="v2"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .kb-legend {
     display: none;
   }
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .home-kanban-body:not(:has(.tk-board)) {
+  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .home-kanban-body:not(:has(.tk-board)):not(:has(.ws-home-cal)) {
     overflow: auto;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .home-kanban-body:has(.ws-home-cal) {
+    overflow: hidden;
   }
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .home-kanban-body:has(.tk-board) { overflow: hidden; }
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal {
     width: auto;
     max-width: none;
     margin: 0;
-    flex: none;
-    min-height: auto;
+    flex: 1 1 auto;
+    min-height: 0;
     height: auto;
     display: flex;
     flex-direction: column;
@@ -2855,16 +2858,18 @@
     border: 0;
     border-radius: 0;
     padding: 0;
-    overflow: visible;
+    overflow: hidden;
     box-shadow: none;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .kb-split {
     display: flex;
     flex-direction: row;
     align-items: stretch;
+    flex: 1 1 auto;
+    min-height: 0;
     width: 100%;
     min-width: 0;
-    overflow: visible;
+    overflow: hidden;
   }
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .kb-split > .kb-pane:has(.nc) {
     flex: 1 1 auto;
@@ -2874,21 +2879,33 @@
   html[data-theme="blue"]:not([data-palette="green"]):not([data-home="v2"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .kb-legend {
     display: flex;
     flex-direction: column;
+    align-self: stretch;
     width: 300px;
     flex: none;
+    min-height: 0;
+    overflow: auto;
     background: #fff;
   }
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .tl-body,
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .tl-body > .kb,
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .kb-sched,
-  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .kb-pane:has(.nc) {
-    flex: none;
-    min-height: auto;
+  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .kb-pane,
+  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .nc {
+    flex: 1 1 auto;
+    min-height: 0;
     height: auto;
     display: flex;
     flex-direction: column;
-    overflow: visible;
+    overflow: hidden;
     width: 100%;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .kb-pane:not(:has(.nc)) {
+    overflow: auto;
+  }
+  html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .ws-home-cal .nc-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
   }
   html[data-theme="blue"]:not([data-palette="green"]) .hub:has(#screen-home.on) #homeTaskBoard .tk-board {
     display: grid;
