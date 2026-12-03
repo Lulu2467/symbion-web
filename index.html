@@ -1014,8 +1014,6 @@
   html[data-theme="blue"] .discover { display: none; }
   html[data-theme="blue"] .presenter [data-screen="tutorial"],
   html[data-theme="blue"] .presenter [data-screen="welcome"] { display: none; }
-  .presenter [data-home="v2"] { display: none; }
-  html[data-theme="blue"]:not([data-palette="green"]) .presenter [data-home="v2"] { display: inline-flex; align-items: center; }
   html[data-theme="blue"] .rail .p { display: none; }
   .rail-rec { display: none; }
   html[data-theme="blue"] .rail-rec {
@@ -13166,12 +13164,11 @@
 <body>
 
 <div class="presenter">
-  <h1>Home v2</h1>
+  <h1>Home</h1>
   <div class="seg scenario" role="group" aria-label="Home scenario">
     <button type="button" data-screen="tutorial" aria-pressed="false">First visit</button>
     <button type="button" data-screen="welcome" aria-pressed="false">A few days later</button>
     <button type="button" data-screen="home" aria-pressed="true">Daily use</button>
-    <button type="button" data-screen="home" data-home="v2" aria-pressed="false">v2</button>
     <button type="button" data-blue-auth="open">Sign in</button>
   </div>
   <span class="theme-label">Theme</span>
@@ -14594,7 +14591,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
                   <p class="sub">Product identity for this prototype.</p>
                   <div class="set-line"><b>Product</b><span>Symbion</span></div>
                   <div class="set-line"><b>Build</b><span>H2 · Switching Twin</span></div>
-                  <div class="set-line"><b>Theme</b><span>Home v2 · Blue</span></div>
+                  <div class="set-line"><b>Theme</b><span>Blue</span></div>
                   <p class="set-note">This page is a UX prototype. Live version and legal links wait for the account service.</p>
                 </div>
                 <div class="set-card" data-set-panel="history" hidden>
@@ -21504,9 +21501,8 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
   });
   function syncHomeVariant() {
     const root = document.documentElement;
-    const copy = homeVariant === 'v2' && root.dataset.palette !== 'green';
-    if (copy) root.dataset.home = 'v2';
-    else delete root.dataset.home;
+    homeVariant = '';
+    delete root.dataset.home;
     const driveBtn = document.querySelector('#tabbar .r[data-rail="drive"]');
     if (driveBtn) driveBtn.setAttribute('aria-label', 'Me');
     paintHomeFollow();
@@ -21570,17 +21566,15 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
       host.append(btn);
     });
   }
-  function setHomeVariant(next) {
-    homeVariant = next === 'v2' ? 'v2' : '';
+  function setHomeVariant() {
+    homeVariant = '';
     syncHomeVariant();
   }
   function pressScenario(next) {
     syncHomeVariant();
-    const copy = document.documentElement.dataset.home === 'v2';
     document.querySelectorAll('.presenter [data-screen]').forEach((b) => {
       const s = b.dataset.screen;
-      let on = s === next || (next === 'handoff' && s === 'tutorial');
-      if (s === 'home') on = on && ((b.dataset.home === 'v2') === copy);
+      const on = s === next || (next === 'handoff' && s === 'tutorial');
       b.setAttribute('aria-pressed', String(on));
     });
   }
@@ -22323,7 +22317,7 @@ html[data-theme="blue"] #blueAuth #badone .go { margin-top: 8px; }
 
   document.querySelectorAll('.presenter [data-screen]').forEach((b) => b.addEventListener('click', () => {
     const target = b.dataset.screen;
-    if (target === 'home') setHomeVariant(b.dataset.home === 'v2' ? 'v2' : '');
+    if (target === 'home') setHomeVariant();
     if (document.documentElement.dataset.theme === 'blue' && (target === 'tutorial' || target === 'welcome' || target === 'handoff')) {
       setScreen('home');
       return;
